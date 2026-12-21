@@ -15,14 +15,14 @@ export async function generateMetadata(p:Props){
 export default async function Profile(p:Props){
  const s=await get(p)
  const others=shops.filter(o=>o.slug!==s.slug&&o.group===s.group).slice(0,3)
- return <main><article><a href="/shops">← Shop directory</a>
+ return <main><article><a href="/shops">Shop directory</a>
  <p className="by">{s.area} · {s.category}</p><h1>{s.name}</h1>
  <p>{s.address}</p>
- <div className="actions"><a className="browse" href={"tel:"+number(s)}>Call {number(s)}</a><a href={maps(s)}>Search Google Maps ↗</a></div>
- <p className="by">{directoryOnly(s)?"Directory only. We could read the indexed record, but could not confirm it on a brand or seller page.":"Public seller or brand listing."} Checked online 22 December 2026 via <a href={s.url}>{s.source} ↗</a>. No phone or in-person confirmation.</p>
+ <p className="by">{directoryOnly(s)?"Directory only. We could read the indexed record, but could not confirm it on a brand or seller page.":"Public seller or brand listing."} Checked online 22 December 2026 via <a href={s.url}>{s.source}</a>. No phone or in-person confirmation.</p>
+ <div className="actions"><a className="browse" href={"tel:"+number(s)}>Call {number(s)}</a><a href={maps(s)}>Search Google Maps</a></div>
  <h2>Finding the counter</h2><p>{s.location}</p>
  <h2>Before you call</h2><p>{s.tip}</p>
- {s.slug==="easykart-india"&&<p><a href="/online-or-local">Compare two advertised Lenovo V15 prices from this seller →</a></p>}<aside><a href={"/"+s.guide}>{guides.find(g=>g[0]===s.guide)?.[1]} →</a><p><a href="/#compare">Compare written quotes</a></p></aside>
+ {s.slug==="easykart-india"&&<p><a href="/online-or-local">Compare two advertised Lenovo V15 prices from this seller</a></p>}<aside><a href={"/"+s.guide}>{guides.find(g=>g[0]===s.guide)?.[1]}</a><p><a href="/#compare">Compare written quotes</a></p></aside>
  {others.length>0&&<><h2>Compare {s.group.toLowerCase()} options</h2>{others.map(o=><p key={o.slug}><a href={"/shops/"+o.slug}>{o.name}</a><br/>{o.category} · {o.address}</p>)}</>}
  <p><a href={"/contact?shop="+s.slug}>Report a change to this listing</a></p></article></main>
 }
