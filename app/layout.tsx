@@ -1,5 +1,6 @@
 import "./globals.css"
 import "./market.css"
+import "./winter.css"
 import { Languages, MapPin } from "lucide-react"
 export const metadata = {
  metadataBase:new URL("https://www.nazamarket.in"),
@@ -17,3 +18,4 @@ export default function Layout({children}:{children:React.ReactNode}){
  <div><a href="/shops">All shops</a><a href="/contact">Suggest a shop</a><a href="/contact">Contact & corrections</a></div>
  <div><a href="/about">About</a><a href="/editorial">Editorial policy</a><a href="/privacy">Privacy</a><a href="/terms">Terms & disclaimer</a></div></div></footer></body></html>
 }
+

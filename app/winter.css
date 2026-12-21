@@ -1,0 +1,38 @@
+.mast:has(.season){
+ position:relative;
+ isolation:isolate;
+ overflow:clip;
+ background:radial-gradient(ellipse at 78% 105%,var(--sky-glow),transparent 56%),linear-gradient(115deg,var(--night),var(--dusk));
+ --night:#0b203b;--dusk:#193e60;--sky-glow:#5589ad;
+ --frost:#e2f2ff;--glint:#ffd798;
+ color:var(--white);
+}
+.mast:has(.rajab){--night:#072c32;--dusk:#0b504c;--sky-glow:#288679;--glint:#ffe0a1}
+.mast:has(.christmas){--night:#361827;--dusk:#732d3f;--sky-glow:#a3574b;--glint:#ffe1a6}
+.season canvas,.snow-lite{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;
+ mask-image:linear-gradient(to right,rgba(0,0,0,.18),rgba(0,0,0,.25) 42%,black 72%);
+}
+.season+.lead .art{content:url("/winter.webp")}
+.season+.lead>div{position:relative;z-index:2;padding-top:26px}
+.season+.lead p{color:var(--frost)}
+.season+.lead form{color:var(--navy);box-shadow:0 3px 0 var(--night)}
+.greeting,.greeting>div,.greeting button{display:flex;align-items:center}
+.greeting{position:relative;z-index:3;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid #ffffff35}
+.greeting>div{color:var(--glint);gap:10px;line-height:1.4;font-size:17px;font-weight:600}
+.greeting button{gap:7px;color:var(--white);border-radius:24px;border:1px solid #ffffff70;padding:8px 14px;font-size:14px;flex-shrink:0}
+.greeting button:hover{background:#ffffff22}
+.greeting button:focus-visible{outline-color:var(--glint)}
+.snow-lite{overflow:hidden}
+.snow-lite:before,.snow-lite:after{
+ content:"";position:absolute;inset:-180px -48px 0;
+ background:radial-gradient(circle at 12px 34px,#ffffffeb 1.5px,transparent 2.6px),radial-gradient(circle at 115px 96px,#ffffffbd 1px,transparent 2px),radial-gradient(circle at 60px 140px,#ffffffbc 1.5px,transparent 2px);
+ background-size:164px 180px;animation:flurry 6s linear infinite
+}
+.snow-lite:after{background-size:213px 180px;animation-duration:10s;animation-delay:-5s;opacity:.65}
+@keyframes flurry{from{transform:translateX(-15px)}to{transform:translate(0,180px)}}
+@media(max-width:820px){.season+.lead .art{top:auto;bottom:100px;width:29%}.season+.lead h1{max-width:70%}.season+.lead p{max-width:63%}}
+@media(max-width:580px){.greeting>div{font-size:14px;gap:6px}.greeting button{font-size:12px;padding:10px}.season+.lead h1{max-width:100%}.season+.lead p{max-width:68%}.season+.lead>div{padding-top:18px}.greeting{padding:10px 0}}
+@media(max-width:380px){.season+.lead p{max-width:none}}
+@media(prefers-reduced-motion:reduce){.snow-lite:before,.snow-lite:after{animation:none}}
+
