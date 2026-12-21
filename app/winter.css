@@ -36,11 +36,11 @@ body:has(.top) :is(form,.workbench) :is(input,button):focus-visible{outline-colo
 body:has(.top) .mast,body:has(.top) footer{
  position:relative;isolation:isolate;background:var(--night);color:var(--white);border:0
 }
-body:has(.top) .mast::before,body:has(.top) footer::before{
+body:has(.top) footer::before{
  content:"";position:absolute;inset:0;z-index:-2;
  background:url("/lucknow-night.webp") center bottom / cover no-repeat;
 }
-body:has(.top) .mast::after,body:has(.top) footer::after{
+body:has(.top) footer::after{
  content:"";position:absolute;inset:0;z-index:-1;
  background:linear-gradient(#041c38aa,transparent 65%);
 }
@@ -75,12 +75,17 @@ body:has(:is(.rajab,.christmas)) .contact .call:hover{background:var(--night);bo
 body:has(.top) footer::before{background-size:max(100%,1080px) auto;filter:hue-rotate(var(--hue))}
 body:has(.top) footer::after{background:linear-gradient(var(--night) 28%,transparent 88%),var(--tint)}
 body:has(.top) footer .wrap{padding-bottom:max(165px,14vw)}
-body:not(:has(.celebration)) .mast .lead{display:block;text-align:center}
-body:not(:has(.celebration)) .mast .lead>div{padding:clamp(32px,4vw,84px) 0 max(160px,14vw)}
-body:not(:has(.celebration)) .lead h1{max-width:none;font-size:clamp(30px,4vw,62px);text-wrap:balance}
-body:not(:has(.celebration)) .lead br{display:none}
-body:not(:has(.celebration)) .lead p{max-width:none;margin:14px auto 24px;color:#d6ebfa;text-wrap:balance}
-body:not(:has(.celebration)) .lead form{margin-inline:auto}
+/* A single scene above the shared shop search. */
+.lucknow{
+ text-align:center;color:#fff8ea;text-shadow:0 2px 10px #031731;
+ background:#041c38 url("/lucknow-night.webp") center bottom/cover no-repeat;
+ padding:clamp(32px,3vw,76px) 12px max(155px,14vw);
+}
+.lucknow p{margin:0;letter-spacing:normal;text-wrap:balance}
+.lucknow [lang=hi]{font:500 clamp(23px,2.6vw,48px)/1.5 "Nirmala UI","Kohinoor Devanagari",serif}
+.lucknow [lang=ur]{font:400 clamp(33px,4vw,80px)/1.65 Amiri,"Urdu Typesetting",serif;color:#ffda98}
+.lucknow [lang=en]{font:italic 500 clamp(22px,2.3vw,44px)/1.4 Playfair,Georgia,serif}
+#celebration:not(:empty)+.lucknow{display:none}
 body:has(.top) footer strong{color:var(--glacier)}
 body:has(.top) article h1{color:var(--navy)}
 body:has(.top) article .by{color:var(--teal)}
@@ -118,18 +123,17 @@ body:has(.rajab) .snow-lite::before,body:has(.rajab) .snow-lite::after{animation
 .blessing p{font:400 clamp(16px,1.45vw,24px)/1.55 var(--type);text-wrap:balance}
 .arabic+p{font-size:clamp(19px,1.9vw,32px);font-weight:600;color:var(--gilt);margin-bottom:4px}
 .calligraphy{font:italic 600 clamp(48px,6.4vw,124px)/1.18 Playfair,Georgia,serif;color:var(--gold-light);margin:24px 0 32px;letter-spacing:-.045em}
-body:has(.celebration) .mast{background:var(--night)}
-body:has(.celebration) .mast:before,body:has(.celebration) .mast:after,body:has(.celebration) .lead p{display:none}
-body:has(.celebration) .lead{display:block;min-height:0}
-body:has(.celebration) .lead>div{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:24px 0 32px}
-body:has(.celebration) .lead h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1.15;max-width:100%;font-weight:600}
-body:has(.celebration) .lead form{flex:1}
-body:has(.celebration) .lead br{display:none}
+body:has(.top) .lead p{display:none}
+body:has(.top) .lead{display:block;min-height:0}
+body:has(.top) .lead>div{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:24px 0 32px}
+body:has(.top) .lead h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1.15;max-width:100%;font-weight:600}
+body:has(.top) .lead form{flex:1}
+body:has(.top) .lead br{display:none}
 @media(max-width:900px){
  .celebration{min-height:360px;background-size:116% 100%;padding:20px 0}
  .blessing{width:70%}
- body:has(.celebration) .lead>div{gap:16px}
- body:has(.celebration) .lead h1{max-width:38%}
+ body:has(.top) .lead>div{gap:16px}
+ body:has(.top) .lead h1{max-width:38%}
 }
 @media(max-width:650px){
  .celebration{min-height:400px;background-position:center bottom;background-size:100% clamp(150px,39vw,225px);padding:18px 0 clamp(140px,36vw,205px);align-items:start}
@@ -139,7 +143,7 @@ body:has(.celebration) .lead br{display:none}
  .arabic strong{font-size:clamp(32px,9.5vw,49px)}
  .blessing p{font-size:15px}.arabic+p{font-size:17px}
  .calligraphy{font-size:clamp(38px,12vw,68px);margin:12px 0 20px}
- body:has(.celebration) .lead>div{display:block;padding:12px 0 24px}
- body:has(.celebration) .lead h1{max-width:none;font-size:19px;text-align:center;margin-bottom:14px}
- body:has(.celebration) .lead form{width:100%}
+ body:has(.top) .lead>div{display:block;padding:12px 0 24px}
+ body:has(.top) .lead h1{max-width:none;font-size:19px;text-align:center;margin-bottom:14px}
+ body:has(.top) .lead form{width:100%}
 }

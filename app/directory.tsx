@@ -15,8 +15,14 @@ export default function Directory({full=false}:{full?:boolean}){
  const visible=all?matches:matches.slice(0,6)
  const filtered=!!(search||area||direct||group!=="All shops")
  return <section id="shops">
- <div id="celebration"/><div className={"mast"+(full?" compact":"")}><div className="wrap lead"><div>
- <h1>{full?"Shop directory":<>Find a computer shop <br/>in Naza Market</>}</h1>
+ <div id="celebration"/>
+ <div className="lucknow">
+  <p lang="hi">मुस्कुराइए, आप लखनऊ में हैं।</p>
+  <p lang="ur" dir="rtl">مسکرائیے، آپ لکھنؤ میں ہیں۔</p>
+  <p lang="en">Smile, you’re in Lucknow.</p>
+ </div>
+ <div className={"mast"+(full?" compact":"")}><div className="wrap lead"><div>
+ <h1>{full?"Shop directory":"Shop laptops and electronics in Naza Market"}</h1>
  <p>{full?"Search 22 market listings and 4 nearby businesses in Lalbagh.":"Search 26 shops and repair desks in Lalbagh, Lucknow."}</p>
  <form role="search" onSubmit={e=>{e.preventDefault(); results.current?.focus();results.current?.scrollIntoView()}}>
  <Search size={22} aria-hidden/><input aria-label="Shop, brand or building" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Shop, brand or building"/>
