@@ -1,5 +1,4 @@
 "use client"
-import Winter from "./winter"
 import {useState,useRef} from "react"
 import {ArrowUpRight, Search, Phone, MapPin, Laptop, Cpu, Printer, Wrench, Cable, Monitor, Store, ChevronRight} from "lucide-react"
 import {shops,number,maps,directoryOnly} from "./shops"
@@ -16,7 +15,7 @@ export default function Directory({full=false}:{full?:boolean}){
  const visible=all?matches:matches.slice(0,6)
  const filtered=!!(search||area||direct||group!=="All shops")
  return <section id="shops">
- <div className={"mast"+(full?" compact":"")}><Winter/><div className="wrap lead"><div>
+ <div className={"mast"+(full?" compact":"")}><div className="wrap lead"><div>
  <h1>{full?"Shop directory":<>Find a computer shop<br/>in Naza Market</>}</h1>
  <p>{full?"Search 22 market listings and 4 nearby businesses in Lalbagh.":"Search 26 shops and repair desks in Lalbagh, Lucknow."}</p>
  <form role="search" onSubmit={e=>{e.preventDefault(); results.current?.focus();results.current?.scrollIntoView()}}>

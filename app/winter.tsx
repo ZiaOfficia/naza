@@ -1,10 +1,9 @@
 "use client"
 import {useState,useEffect,useRef} from "react"
-import {Snowflake,TreePine,MoonStar,Pause,Play} from "lucide-react"
+import {TreePine,MoonStar,Pause,Play} from "lucide-react"
 import {seasonAt} from "./season"
 
 const greetings={
- winter:["Winter in Lucknow",Snowflake],
  christmas:["Merry Christmas, Lucknow!",TreePine],
  rajab:["13 Rajab • Wiladat-e-Imam Ali (A.S.) Mubarak",MoonStar]
 } as const
@@ -13,7 +12,6 @@ export default function Winter(){
  const [paused,pause]=useState(true)
  const [visible,show]=useState(false)
  const [fallback,setFallback]=useState(false)
- const box=useRef<HTMLDivElement>(null)
  const canvas=useRef<HTMLCanvasElement>(null)
  const active=season!=="regular"
  useEffect(()=>{
@@ -32,14 +30,11 @@ export default function Winter(){
    return ()=>{clearInterval(timer);motion.removeEventListener("change",preference);document.removeEventListener("visibilitychange",update)}
  },[])
  useEffect(()=>{
-   if(!active||!box.current)return
-   let inView=false
-   const check=()=>show(inView&&!document.hidden)
-   const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;check()})
-   observer.observe(box.current)
+   const check=()=>show(!document.hidden)
+   check()
    document.addEventListener("visibilitychange",check)
-   return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",check)}
- },[active])
+   return ()=>document.removeEventListener("visibilitychange",check)
+ },[])
  useEffect(()=>{
    if(!active||fallback||paused||!visible)return
    const element=canvas.current
@@ -52,14 +47,15 @@ export default function Winter(){
    return ()=>{cancelled=true;element?.removeEventListener("webglcontextlost",lost);dispose?.()}
  },[paused,visible,active,fallback])
  if(season==="regular")return null
- const [message,Icon]=greetings[season]
+ const greeting=season==="winter"?null:greetings[season]
+ const Icon=greeting?.[1]
  const running=!paused&&visible
- return <div ref={box} className={"season "+season}>
+ return <div className={"season "+season}>
    {running&&(fallback?<div aria-hidden className="snow-lite"/>:<canvas ref={canvas} aria-hidden/>)}
-   <div className="wrap greeting"><div><Icon aria-hidden size={20}/><span>{message}</span></div>
-   <button onClick={()=>{
+   {greeting&&Icon&&<div className="greeting"><Icon aria-hidden size={19}/>{greeting[0]}</div>}
+   <button className="motion" aria-label={paused?"Start snow":"Pause snow"} title={paused?"Start snow":"Pause snow"} onClick={()=>{
      try{localStorage.setItem("naza-pause",paused?"no":"yes")}catch{}
      pause(!paused)
-   }}>{paused?<Play size={14} aria-hidden/>:<Pause size={14} aria-hidden/>}{paused?"Start snow":"Pause snow"}</button></div>
+   }}>{paused?<Play size={14} aria-hidden/>:<Pause size={14} aria-hidden/>}</button>
  </div>
 }
