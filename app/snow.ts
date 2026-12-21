@@ -2,7 +2,7 @@ import * as THREE from "three"
 
 // A perspective point cloud. Each flake moves in world space, so the
 // nearer crystals fall faster on screen without a separate animation.
-export function snowfall(canvas: HTMLCanvasElement) {
+export function snowfall(canvas: HTMLCanvasElement,gold=false) {
   const gl=canvas.getContext("webgl2",{alpha:true,antialias:false,powerPreference:"low-power"})
   if(!gl) throw new Error("WebGL unavailable")
   const renderer=new THREE.WebGLRenderer({canvas,context:gl,alpha:true})
@@ -21,31 +21,32 @@ export function snowfall(canvas: HTMLCanvasElement) {
   }
   geometry.setAttribute("position",new THREE.BufferAttribute(coords,3))
   geometry.setAttribute("seed",new THREE.BufferAttribute(seeds,1))
-  const uniforms={seconds:{value:0},ratio:{value:1},aspect:{value:1}}
+  const uniforms={gold:{value:gold?1:0},seconds:{value:0},ratio:{value:1},aspect:{value:1}}
   const material=new THREE.ShaderMaterial({
     uniforms,transparent:true,depthWrite:false,depthTest:false,
     vertexShader:`
       attribute float seed;
-      uniform float seconds,ratio,aspect;
+      uniform float seconds,ratio,aspect,gold;
       varying float opacity,softness;
       void main(){
         float depth=12.0-position.z;
         float span=depth*0.9326153;
         float drift=sin(seconds*(0.36+seed*0.26)+seed*65.0)*0.38+seconds*0.11+0.14*sin(seconds*0.8+position.z);
         float x=fract(position.x+drift/(span*aspect))-0.5;
-        float y=fract(position.y-seconds*(0.32+seed*0.48)/span)-0.5;
+        float y=fract(position.y-(1.-1.4*gold)*seconds*(0.32+seed*0.48)/span)-0.5;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(x*span*aspect,y*span,position.z,1.);
         softness=smoothstep(0.35,1.,seed)*smoothstep(6.,11.,16.-depth);
         gl_PointSize=ratio*clamp((15.+seed*31.+softness*28.)/depth,1.25,12.);
         opacity=(0.45+seed*0.43-softness*0.48)*smoothstep(0.,0.05,0.5-abs(y));
       }`,
     fragmentShader:`
+      uniform float gold;
       varying float opacity,softness;
       void main(){
         vec2 uv=2.*gl_PointCoord-1.;
         float radius=length(uv);
         float alpha=1.-smoothstep(0.28-0.28*softness,1.,radius);
-        gl_FragColor=vec4(0.92,0.98,1.,opacity*alpha);
+        gl_FragColor=vec4(mix(vec3(0.92,0.98,1.),vec3(1.,0.82,0.43),gold),opacity*alpha);
       }`
   })
   const snow=new THREE.Points(geometry,material)
