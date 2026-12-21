@@ -54,6 +54,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
     >
+      <head><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4770371506244609" crossOrigin="anonymous"></script></head>
       <body className="min-h-full bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
         <PopupFormProvider>
           <LenisProvider>{children}</LenisProvider>

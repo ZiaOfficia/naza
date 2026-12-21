@@ -120,11 +120,7 @@ export default function PopupForm() {
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("submitting");
-    setTimeout(() => {
-      setStatus("success");
-      setTimeout(() => closeForm(), 1900);
-    }, 1100);
+    window.alert("Online form submissions are not available. Please email info@nazamarket.in instead."); 
   };
 
   return (
@@ -252,6 +248,7 @@ export default function PopupForm() {
                       })}
                     </div>
 
+                    <p className="mb-4 text-sm text-slate-300">Online submissions are unavailable. Please email <a className="underline" href="mailto:info@nazamarket.in">info@nazamarket.in</a> instead.</p>
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <AnimatePresence mode="wait" initial={false}>
                         {mode === "vendor" ? (

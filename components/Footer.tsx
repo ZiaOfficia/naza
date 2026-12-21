@@ -141,12 +141,8 @@ export default function Footer() {
             © {year} Naza Market, Lucknow. All rights reserved.
           </p>
           <div className="flex gap-6">
-            {["Privacy Policy", "Terms of Service"].map((t) => (
-              <span key={t} className="text-[#475569] hover:text-[#60A5FA] text-sm cursor-pointer transition-colors">
-                {t}
-              </span>
-            ))}
-          </div>
+            <a href="/privacy" className="text-slate-300 hover:text-white text-sm underline">Privacy Policy</a>
+                      </div>
         </div>
       </div>
     </footer>
