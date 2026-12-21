@@ -1,0 +1,33 @@
+@font-face{font-family:Archivo;src:url(/Archivo-Black.ttf);font-weight:900;font-display:swap}
+body{background:#f6f5f2;color:#0e1726;font:16px/1.6 Arial,sans-serif}
+header,footer,nav,fieldset{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header,footer,main:not(.max-w-3xl){width:min(92%,1180px);margin:auto}
+header,footer{padding:24px 0;font-size:15px;font-weight:bold}
+header,footer strong{margin-right:auto}header{justify-content:space-between;margin:auto}
+footer{border-top:1px solid #ccc;padding-bottom:50px}
+h1,h2,h3{font:900 2.3rem/1.1 Archivo,Arial,sans-serif;letter-spacing:-.04em;margin:14px 0}
+h1{font-size:clamp(36px,5vw,62px)}h3{font-size:23px}
+small{font:bold 13px monospace;letter-spacing:.1em;text-transform:uppercase;color:#a53207}
+.hero,#compare{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:6%;border-radius:24px;padding:5%;background:#0e1726;color:white}
+.hero{background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:18px 18px}
+.hero h1{font-size:clamp(40px,6vw,82px);line-height:1}
+em,.hero>div:first-child small,#compare small{color:#ff743e;font-style:normal}
+.hero p,#compare p{max-width:470px;color:#d4dbe6;font-size:18px}
+.hero>div:first-child a{display:inline-block;background:#ff702e;color:#0e1726;border-radius:9px;padding:13px 22px;margin-top:26px;font-weight:bold}
+.ticket{background:#fff;color:#0e1726;border-radius:15px;padding:8%;transform:rotate(2deg);border-top:8px solid #ff5a1f}
+.ticket label,.ticket a{display:block;padding:12px 0;border-top:1px dashed #ccc}
+.ticket input{accent-color:#d64109;margin-right:10px;width:17px;height:17px;vertical-align:middle}
+.ticket label:has(:checked){text-decoration:line-through;color:#526072}
+.ticket a,article a{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#guides{padding:60px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.cards a{padding:24px;background:white;border:1px solid #deddd9;border-radius:16px}
+.cards svg{color:#c44311;margin-bottom:28px}.cards p,article p{color:#4a5363}
+.cards a:hover{border-color:#ff5a1f}a:hover{text-decoration:underline}
+#compare{grid-template-columns:1fr 1.3fr;margin-bottom:48px}
+fieldset{gap:12px;margin-bottom:16px}fieldset label{flex:1;min-width:0;font-size:14px}
+fieldset input{display:block;background:white;color:#0e1726;width:100%;padding:10px;border-radius:6px;font-size:16px}
+fieldset b{min-width:90px}button{cursor:pointer;text-decoration:underline;margin-left:12px}
+article{max-width:720px;margin:50px auto 80px;font-size:18px}article h2{font-size:28px;margin-top:36px}article p{margin-bottom:24px}
+@media(max-width:950px){.cards{grid-template-columns:1fr 1fr}.hero,#compare{grid-template-columns:1fr;gap:32px;padding:7%}.ticket{transform:none;padding:6%}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}nav{gap:14px;font-size:14px}header{gap:16px}fieldset b{width:100%}h2{font-size:30px}.cards svg{margin-bottom:12px}.ticket{font-size:14px}}
+

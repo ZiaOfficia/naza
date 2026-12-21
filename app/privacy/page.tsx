@@ -1,3 +1,4 @@
+export const metadata={title:"Privacy policy",description:"How Naza Market handles email, advertising and cookies.",alternates:{canonical:"/privacy"}}
 export default function PrivacyPage() {
     return (
         <main className="mx-auto max-w-3xl px-6 py-20 text-slate-800">
@@ -5,7 +6,7 @@ export default function PrivacyPage() {
             <h1 className="mt-8 text-4xl font-bold">Privacy Policy</h1>
             <p className="mt-6">This policy describes privacy and advertising on nazamarket.in.</p>
             <h2 className="mt-8 text-2xl font-semibold">Contact</h2>
-            <p className="mt-3">If you email us, we receive the information you include and your contact details so we can respond. Contact us at <a className="text-blue-600 underline" href="mailto:info@nazamarket.in">info@nazamarket.in</a>. The online forms do not currently send submissions.</p>
+            <p className="mt-3">If you email us, we receive the information you include and your contact details so we can respond. Contact us at <a className="text-blue-600 underline" href="mailto:info@nazamarket.in">info@nazamarket.in</a>. The quote calculator works in your browser.</p>
             <h2 className="mt-8 text-2xl font-semibold">Advertising and cookies</h2>
             <p className="mt-3">We use Google AdSense. Google and its partners may use cookies or similar technologies and information about your visits to this and other sites to serve and measure ads, including personalized ads. They may process information such as your IP address and device or browser information.</p>
             <p className="mt-3">Learn <a className="text-blue-600 underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information</a>.</p>
