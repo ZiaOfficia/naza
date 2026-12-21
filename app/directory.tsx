@@ -21,7 +21,7 @@ export default function Directory({full=false}:{full?:boolean}){
  <form role="search" onSubmit={e=>{e.preventDefault(); results.current?.focus();results.current?.scrollIntoView()}}>
  <Search size={22} aria-hidden/><input aria-label="Shop, brand or building" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Shop, brand or building"/>
  <button>Search</button></form></div>
- {!full&&<img width="1120" height="747" className="art" src="/market.webp" alt="" fetchPriority="high"/>}</div></div>
+ </div></div>
  <div className="wrap listings">
  <div className="categories" role="group" aria-label="Filter by category">{categories.map(([name,Icon])=><button key={name} aria-pressed={group===name} onClick={()=>setGroup(group===name?"All shops":name)}><Icon size={18} aria-hidden/>{name}</button>)}</div>
  <div className="bar" ref={results} tabIndex={-1}><h2 aria-live="polite">{filtered?matches.length+(matches.length===1?" result":" results"):"Shops and services"}</h2>

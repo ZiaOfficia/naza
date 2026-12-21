@@ -1,6 +1,6 @@
 /* Seasonal palette follows the India-time schedule in season.ts. */
 .utilities{display:flex;align-items:center;gap:12px}
-body:has(.season){
+body:has(.top){
  --night:#081b33;--sky:#16436b;--glacier:#c8e6f7;--frost:#f1f8fc;
  --ice:#daedf8;--white:#fafdff;--ink:#102e4b;--quiet:#405d73;
  --navy:#081e36;--stroke:#c7dbe8;--teal:#15557a;
@@ -13,91 +13,88 @@ body:has(.rajab){
  --ice:#deeee3;--white:#fcfef9;--ink:#113c31;--quiet:#3a5b50;
  --navy:#092e27;--stroke:#c6dbcc;--teal:#0f5946;
  --cream:#e2efe3;--foam:#d8ecdf;--leaf:#c8e6d7;--orange:#f6cf79;
- --lip:#ffe7b5;--rust:#725214;--tint:#06604744;--hue:-48deg;
+ --lip:#ffe7b5;--rust:#725214;--tint:#06604744;
 }
 body:has(.christmas){
  --night:#36122a;--sky:#742740;--glacier:#ffdeab;--frost:#fff9f2;
  --ice:#f8ebdf;--white:#fffdf9;--ink:#3f1a29;--quiet:#66505b;
  --navy:#0c342e;--stroke:#e7d5cd;--teal:#145346;
  --cream:#f1e7da;--foam:#e0eee6;--leaf:#d6ebe2;--orange:#ffcd86;
- --lip:#ffe1b5;--rust:#912e3c;--tint:#721a313f;--hue:130deg;
+ --lip:#ffe1b5;--rust:#912e3c;--tint:#721a313f;
 }
-body:has(.season) header{background:var(--night);color:var(--white)}
-body:has(.season) .top{border-bottom:1px solid #ffffff29}
-body:has(.season) .top img{content:url("/brand-night.png")}
-body:has(.season) nav a:hover{color:var(--glacier)}
-body:has(.season) .hi,.motion{border:1px solid #ffffff50;border-radius:8px;background:transparent;color:var(--white);height:40px}
+body:has(.top) header{background:var(--night);color:var(--white)}
+body:has(.top) .top{border-bottom:1px solid #ffffff29}
+body:has(.top) .top img{content:url("/brand-night.png")}
+body:has(.top) nav a:hover{color:var(--glacier)}
+body:has(.top) .hi,.motion{border:1px solid #ffffff50;border-radius:8px;background:transparent;color:var(--white);height:40px}
 .motion{display:grid;place-items:center;width:40px}
 .season,.utilities:has(.season){display:contents}
-body:has(.season) .utilities{display:flex}
-body:has(.season) .hi:hover,.motion:hover{background:#ffffff1c}
-body:has(.season) :is(header,footer,.workbench,.mast) :focus-visible{outline-color:var(--orange)}
-body:has(.season) :is(form,.workbench) :is(input,button):focus-visible{outline-color:var(--teal)}
-body:has(.season) .mast,body:has(.season) footer{
+body:has(.top) .utilities{display:flex}
+body:has(.top) .hi:hover,.motion:hover{background:#ffffff1c}
+body:has(.top) :is(header,footer,.workbench,.mast) :focus-visible{outline-color:var(--orange)}
+body:has(.top) :is(form,.workbench) :is(input,button):focus-visible{outline-color:var(--teal)}
+body:has(.top) .mast,body:has(.top) footer{
  position:relative;isolation:isolate;background:var(--night);color:var(--white);border:0
 }
-body:has(.season) .mast::before,body:has(.season) footer::before{
+body:has(.top) .mast::before,body:has(.top) footer::before{
  content:"";position:absolute;inset:0;z-index:-2;
- background:url("/lucknow-night.webp") center bottom / 100% 100% no-repeat;
- filter:hue-rotate(var(--hue));
+ background:url("/lucknow-night.webp") center bottom / cover no-repeat;
 }
-body:has(.season) .mast::after,body:has(.season) footer::after{
+body:has(.top) .mast::after,body:has(.top) footer::after{
  content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(180deg,var(--night),transparent 50%),linear-gradient(100deg,var(--night) 0%,transparent 72%),var(--tint);
+ background:linear-gradient(#041c38aa,transparent 65%);
 }
-body:has(.season) .lead{min-height:clamp(365px,31vw,465px)}
-body:has(.season) .lead>div{padding:40px 0 70px}
-body:has(.season) .lead p{color:var(--leaf)}
-body:has(.season) .lead form{box-shadow:0 5px 18px #02142145;color:var(--navy);border-color:var(--white)}
-body:has(.season) .art{content:url("/winter.webp");align-self:end;margin-bottom:10px}
-body:has(.season) .compact .lead{min-height:0}
-body:has(.season) .compact .lead>div{padding:40px 0}
-body:has(.season) .compact::before{background-size:cover;background-position:center 75%}
-body:has(.season) .categories button:not([aria-pressed=true]){background:transparent;border-color:transparent}
-body:has(.season) .categories button:not([aria-pressed=true]):hover{background:var(--ice);border-color:var(--stroke)}
-body:has(.season) .categories button{border-radius:8px}
-body:has(.season) .symbol{background:var(--ice)}
-body:has(.season) .results li:hover{background:var(--white)}
-body:has(.season) .contact .call{background:var(--teal);border-color:var(--teal)}
-body:has(.season) .guides{border-top-color:var(--teal)}
-body:has(.season) .workbench{background:linear-gradient(170deg,var(--sky),var(--night) 76%);color:var(--white)}
-body:has(.season) .workbench :is(p,small){color:var(--leaf)}
-body:has(.season) .workbench .request [lang],body:has(.season) .workbench output{color:var(--white)}
-body:has(.season) .workbench input{color:var(--ink);background:var(--frost);border-color:transparent}
-body:has(.season) .workbench input::placeholder{color:var(--quiet)}
-body:has(.season) .workbench section{border-color:#ffffff35}
-body:has(.season) .workbench button:not([aria-pressed]){color:var(--orange)}
-body:has(.season) .switch button{background:transparent;border-color:#ffffff5c;color:var(--white)}
-body:has(.season) .switch button[aria-pressed=true]{color:var(--navy);background:var(--orange);border-color:var(--orange)}
-body:has(.season) footer .wrap{padding-bottom:clamp(150px,14vw,280px)}
-body:has(.season) footer::after{background:linear-gradient(var(--night) 3%,var(--night) 29%,transparent 90%),var(--tint)}
-body:has(.season) footer strong{color:var(--glacier)}
-body:has(.season) article h1{color:var(--navy)}
-body:has(.season) article .by{color:var(--teal)}
+body:has(.top) .lead form{box-shadow:0 5px 18px #02142145;color:var(--navy);border-color:var(--white)}
+body:has(.top) .categories button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+body:has(.top) .categories button:not([aria-pressed=true]):hover{background:var(--ice);border-color:var(--stroke)}
+body:has(.top) .categories button{border-radius:8px}
+body:has(.top) .symbol{background:var(--ice)}
+body:has(.top) .results li:hover{background:var(--white)}
+body:has(.top) .contact .call{background:var(--teal);border-color:var(--teal)}
+body:has(.top) .guides{border-top-color:var(--teal)}
+body:has(.top) .workbench{background:linear-gradient(170deg,var(--sky),var(--night) 76%);color:var(--white)}
+body:has(.top) .workbench :is(p,small){color:var(--leaf)}
+body:has(.top) .workbench .request [lang],body:has(.top) .workbench output{color:var(--white)}
+body:has(.top) .workbench input{color:var(--ink);background:var(--frost);border-color:transparent}
+body:has(.top) .workbench input::placeholder{color:var(--quiet)}
+body:has(.top) .workbench section{border-color:#ffffff35}
+body:has(.top) .workbench button:not([aria-pressed]){color:var(--orange)}
+body:has(.top) .switch button{background:transparent;border-color:#ffffff5c;color:var(--white)}
+body:has(.top) .switch button[aria-pressed=true]{color:var(--navy);background:var(--orange);border-color:var(--orange)}
+/* The skyline stays in place. Only its lighting follows the festival. */
+body:has(.rajab) footer{--hue:-50deg}
+body:has(.christmas) footer{--hue:132deg}
+body:has(:is(.rajab,.christmas)) :is(.lead button,.browse,.more){
+ background:linear-gradient(155deg,var(--gold-light),var(--gilt) 65%,var(--orange));
+ color:var(--night);box-shadow:inset 0 0 0 1px #98672755,0 2px 4px #1c0d0820;
+}
+body:has(:is(.rajab,.christmas)) :is(.lead button,.browse,.more):hover{background:var(--gold-light)}
+body:has(.christmas) :is(.lead button,.more,.browse,.contact a,.categories button){border-radius:24px}
+body:has(.rajab) :is(.lead button,.more,.browse,.contact a,.categories button){border-radius:14px 4px}
+body:has(:is(.rajab,.christmas)) .contact .call:hover{background:var(--night);border-color:var(--night)}
+body:has(.top) footer::before{background-size:max(100%,1080px) auto;filter:hue-rotate(var(--hue))}
+body:has(.top) footer::after{background:linear-gradient(var(--night) 28%,transparent 88%),var(--tint)}
+body:has(.top) footer .wrap{padding-bottom:max(165px,14vw)}
+body:not(:has(.celebration)) .mast .lead{display:block;text-align:center}
+body:not(:has(.celebration)) .mast .lead>div{padding:clamp(32px,4vw,84px) 0 max(160px,14vw)}
+body:not(:has(.celebration)) .lead h1{max-width:none;font-size:clamp(30px,4vw,62px);text-wrap:balance}
+body:not(:has(.celebration)) .lead br{display:none}
+body:not(:has(.celebration)) .lead p{max-width:none;margin:14px auto 24px;color:#d6ebfa;text-wrap:balance}
+body:not(:has(.celebration)) .lead form{margin-inline:auto}
+body:has(.top) footer strong{color:var(--glacier)}
+body:has(.top) article h1{color:var(--navy)}
+body:has(.top) article .by{color:var(--teal)}
 .season canvas,.snow-lite{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mask-image:linear-gradient(90deg,#000,#0006 22%,#0005 45%,#000b 67%,#000)}
 .snow-lite{overflow:hidden}
 .snow-lite::before,.snow-lite::after{content:"";position:absolute;inset:-210px -48px 0;background:radial-gradient(circle at 28px 50px,#ffffffe0 1px,transparent 2px),radial-gradient(circle at 117px 112px,#ffffffb0 1.2px,transparent 2.6px),radial-gradient(circle at 65px 170px,#ffffff90 1px,transparent 3px);background-size:183px 210px;animation:flurry 8s linear infinite}
 .snow-lite:after{background-size:271px 210px;animation-duration:13s;animation-delay:-6s;opacity:.65}
 @keyframes flurry{from{transform:translateX(-16px)}to{transform:translate(0,210px)}}
 @media(max-width:820px){
- body:has(.season) .lead{min-height:0}
- body:has(.season) .lead>div{padding:32px 0 50px}
- body:has(.season) .art{bottom:117px;top:auto;width:29%;margin:0}
- body:has(.season) .lead h1{max-width:68%}
- body:has(.season) .lead p{max-width:62%}
- body:has(.season) .mast::before,body:has(.season) footer::before{background-size:auto 100%;background-position:60% bottom}
 }
 @media(max-width:580px){
- body:has(.season) .lead h1{max-width:100%;font-size:clamp(28px,7.8vw,40px)}
- body:has(.season) .lead p{max-width:64%;margin:16px 0 24px}
- body:has(.season) .lead>div{padding:26px 0 56px}
- body:has(.season) .art{width:32%;bottom:126px;right:2%}
- body:has(.season) .mast::after{background:linear-gradient(var(--night),transparent 90%),var(--tint)}
- body:has(.season) footer::after{background:linear-gradient(var(--night) 54%,transparent 95%),var(--tint)}
- body:has(.season) footer::before{background-size:auto 65%;background-position:center bottom}
- body:has(.season) .categories button:not([aria-pressed=true]){border-color:var(--stroke)}
+ body:has(.top) .categories button:not([aria-pressed=true]){border-color:var(--stroke)}
 }
-@media(max-width:380px){body:has(.season) .lead p{max-width:none}.utilities{gap:6px}}
+@media(max-width:380px){.utilities{gap:6px}}
 @media(prefers-reduced-motion:reduce){.snow-lite::before,.snow-lite::after{animation:none}}
 @font-face{font-family:Amiri;src:url(/amiri.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Playfair;src:url(/playfairdisplay.ttf) format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
@@ -121,11 +118,8 @@ body:has(.rajab) .snow-lite::before,body:has(.rajab) .snow-lite::after{animation
 .blessing p{font:400 clamp(16px,1.45vw,24px)/1.55 var(--type);text-wrap:balance}
 .arabic+p{font-size:clamp(19px,1.9vw,32px);font-weight:600;color:var(--gilt);margin-bottom:4px}
 .calligraphy{font:italic 600 clamp(48px,6.4vw,124px)/1.18 Playfair,Georgia,serif;color:var(--gold-light);margin:24px 0 32px;letter-spacing:-.045em}
-body:has(:is(.rajab,.christmas)) footer:before{background:var(--scene) center bottom/100% 100% no-repeat;filter:none}
-body:has(:is(.rajab,.christmas)) footer:after{background:linear-gradient(var(--night),color-mix(in srgb,var(--night) 90%,transparent) 47%,transparent 92%)}
-body:has(:is(.rajab,.christmas)) footer .wrap{padding-bottom:clamp(155px,17vw,380px)}
 body:has(.celebration) .mast{background:var(--night)}
-body:has(.celebration) .mast:before,body:has(.celebration) .mast:after,body:has(.celebration) .art,body:has(.celebration) .lead p{display:none}
+body:has(.celebration) .mast:before,body:has(.celebration) .mast:after,body:has(.celebration) .lead p{display:none}
 body:has(.celebration) .lead{display:block;min-height:0}
 body:has(.celebration) .lead>div{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:24px 0 32px}
 body:has(.celebration) .lead h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1.15;max-width:100%;font-weight:600}
@@ -148,6 +142,4 @@ body:has(.celebration) .lead br{display:none}
  body:has(.celebration) .lead>div{display:block;padding:12px 0 24px}
  body:has(.celebration) .lead h1{max-width:none;font-size:19px;text-align:center;margin-bottom:14px}
  body:has(.celebration) .lead form{width:100%}
- body:has(:is(.rajab,.christmas)) footer:before{background-size:100% 37%}
- body:has(:is(.rajab,.christmas)) footer:after{background:linear-gradient(var(--night) 58%,transparent 88%)}
 }
