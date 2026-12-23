@@ -1,0 +1,162 @@
+.trail.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font: 500 14px/1.5 var(--type);
+  color: var(--quiet);
+  padding-block: 14px;
+  border-bottom: 1px solid var(--stroke);
+  overflow-wrap: anywhere;
+}
+.trail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.trail a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: solid var(--quiet);
+  border-width: 1px 1px 0 0;
+  margin-left: 14px;
+}
+.reader article {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.reader article h1,
+.reader article h2 {
+  font-family: var(--serif), Georgia, serif;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.reader article h1 {
+  font-size: clamp(2.25rem, 4.65vw, 4.125rem);
+  line-height: 1.06;
+  margin: 16px 0;
+}
+.reader article h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+.reader [lang="hi"] :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+.reader .standfirst {
+  font-size: clamp(1.12rem, 1.72vw, 1.38rem);
+  line-height: 1.5;
+  color: var(--quiet);
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 26px;
+  margin: 20px 0 26px;
+}
+.reader .rubric {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--primary);
+  font-weight: 600;
+}
+.reader article a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.reader article a:not(.browse):hover,
+.trail a:hover {
+  color: var(--primary);
+  text-decoration-thickness: 2px;
+}
+.reader .nearby {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--stroke);
+}
+.reader .nearby li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke);
+  margin: 0;
+  color: var(--quiet);
+  font-size: 1rem;
+}
+.reader .nearby a {
+  font-weight: 600;
+}
+.reader article.counter {
+  width: min(90%, 1140px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6%;
+}
+.reader .counterInfo {
+  align-self: start;
+}
+.reader .counterNotes {
+  border-left: 1px solid var(--stroke);
+  padding-left: 9%;
+}
+.reader .counterNotes h2:first-child,
+.reader article :is(.checklist, .submission) h2:first-child {
+  margin-top: 0;
+}
+.reader .evidence {
+  font-size: 1rem;
+  color: var(--quiet);
+  line-height: 1.6;
+  margin: 24px 0 12px;
+}
+.reader .checklist input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.reader .checklist label {
+  cursor: pointer;
+  min-height: 44px;
+}
+.reader .actions {
+  gap: 14px 22px;
+}
+.reader .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.reader .actions .browse,
+.reader .submission .browse {
+  color: var(--white);
+  background: var(--primary);
+  text-decoration: none;
+}
+.reader .actions .browse:hover,
+.reader .submission .browse:hover {
+  background: var(--ink);
+}
+.reader :is(aside, .checklist, .submission) {
+  border: 0;
+  border-left: 3px solid var(--teal);
+  padding: clamp(16px, 3vw, 28px);
+}
+@media (max-width: 860px) {
+  .reader article.counter {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .reader .counterNotes {
+    padding: 26px 0 0;
+    border: 0;
+    border-top: 1px solid var(--stroke);
+  }
+  .trail.wrap {
+    padding-block: 9px;
+  }
+}

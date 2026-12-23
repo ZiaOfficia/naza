@@ -1,0 +1,229 @@
+#assembly {
+  background: linear-gradient(120deg, #f3faff 10%, #d5eeff 66%, #c1f8ee);
+  color: #112653;
+  height: 269svh;
+}
+.pc-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+}
+.pc-layout {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  column-gap: 3%;
+  align-items: center;
+}
+.pc-title {
+  align-self: end;
+}
+.pc-title h2 {
+  font-size: clamp(42px, 5.5vw, 88px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+.pc-title h2 span {
+  color: #194de0;
+}
+.pc-title p {
+  font-size: clamp(15px, 1.2vw, 19px);
+  margin-top: 12px;
+  color: #364e71;
+}
+.pc-display {
+  position: relative;
+  grid-area: 1/2/3/3;
+  aspect-ratio: 99/70;
+  max-height: 84svh;
+  width: 100%;
+  align-self: center;
+}
+.pc-display canvas,
+.pc-display img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.pc-display:has(canvas[data-ready]) img {
+  visibility: hidden;
+}
+.pc-display canvas:not([data-ready]) {
+  visibility: hidden;
+}
+.pc-info {
+  align-self: start;
+}
+.pc-rail {
+  display: flex;
+  gap: 6px;
+  margin: 32px 0 18px;
+}
+.pc-rail i {
+  height: 5px;
+  background: #c6d7ef;
+  flex: 1;
+  border-radius: 3px;
+}
+.pc-rail .filled {
+  background: #194de0;
+}
+.pc-control,
+.pc-links,
+.pc-links a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pc-control {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 15px;
+}
+.pc-control button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #194de0;
+  color: #fff;
+}
+.pc-control button:hover {
+  background: #113dba;
+}
+.pc-control button[aria-disabled="true"] {
+  background: #fff;
+  color: #546683;
+  cursor: default;
+}
+.pc-description {
+  min-height: 184px;
+  padding-top: 20px;
+}
+.pc-description h3 {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.pc-description p {
+  margin-top: 10px;
+  max-width: 43ch;
+  line-height: 1.55;
+}
+.pc-links {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pc-links a {
+  gap: 5px;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.pc-links a:first-child {
+  border-radius: 10px;
+  background: #ffda57;
+  color: #142e51;
+  text-decoration: none;
+  padding: 9px 14px;
+}
+.pc-links a:first-child:hover {
+  background: #ffc32b;
+}
+@media (max-width: 1000px) {
+  .pc-layout {
+    grid-template-columns: 41% 56%;
+  }
+  .pc-links {
+    font-size: 14px;
+    gap: 5px 12px;
+  }
+  .pc-description {
+    min-height: 192px;
+  }
+}
+@media (max-width: 800px) {
+  .pc-layout {
+    display: flex;
+    flex-direction: column;
+    width: min(90%, 500px);
+  }
+  .pc-info,
+  .pc-title {
+    width: 100%;
+  }
+  .pc-title {
+    text-align: center;
+  }
+  .pc-title h2 {
+    font-size: clamp(36px, 7svh, 56px);
+  }
+  .pc-title p {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .pc-display {
+    height: min(38svh, 67vw);
+    width: 100%;
+  }
+  .pc-rail {
+    margin: 6px 0 12px;
+  }
+  .pc-control {
+    justify-content: center;
+  }
+  .pc-description {
+    min-height: 154px;
+    padding-top: 13px;
+  }
+  .pc-description p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .pc-links {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 385px), (max-height: 670px) {
+  .pc-links a:first-child {
+    padding-inline: 9px;
+  }
+  .pc-links {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pc-rail {
+    margin: 5px 0 9px;
+  }
+  .pc-description {
+    padding-top: 10px;
+  }
+  .pc-description p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 580px) {
+  #assembly,
+  .pc-pin {
+    height: auto;
+  }
+  .pc-pin {
+    position: relative;
+    padding-block: 40px;
+  }
+  .pc-display {
+    max-height: none;
+  }
+}
+@media (max-height: 580px) and (max-width: 800px) {
+  .pc-display {
+    height: 60vw;
+    max-height: 320px;
+  }
+}

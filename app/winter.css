@@ -1,149 +1,244 @@
-/* Seasonal palette follows the India-time schedule in season.ts. */
-.utilities{display:flex;align-items:center;gap:12px}
-body:has(.top){
- --night:#081b33;--sky:#16436b;--glacier:#c8e6f7;--frost:#f1f8fc;
- --ice:#daedf8;--white:#fafdff;--ink:#102e4b;--quiet:#405d73;
- --navy:#081e36;--stroke:#c7dbe8;--teal:#15557a;
- --cream:#e1eff8;--foam:#dcebfa;--leaf:#c1dced;--orange:#ffab65;
- --lip:#ffd19e;--rust:#1f517d;--tint:#13386120;--hue:0deg;
- background:var(--frost);
+@font-face {
+  font-family: Amiri;
+  src: url(/amiri.woff2) format("woff2");
+  font-display: swap;
 }
-body:has(.rajab){
- --night:#062921;--sky:#145345;--glacier:#e8d599;--frost:#f4f8f2;
- --ice:#deeee3;--white:#fcfef9;--ink:#113c31;--quiet:#3a5b50;
- --navy:#092e27;--stroke:#c6dbcc;--teal:#0f5946;
- --cream:#e2efe3;--foam:#d8ecdf;--leaf:#c8e6d7;--orange:#f6cf79;
- --lip:#ffe7b5;--rust:#725214;--tint:#06604744;
+@font-face {
+  font-family: Playfair;
+  src: url(/playfairdisplay.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
 }
-body:has(.christmas){
- --night:#36122a;--sky:#742740;--glacier:#ffdeab;--frost:#fff9f2;
- --ice:#f8ebdf;--white:#fffdf9;--ink:#3f1a29;--quiet:#66505b;
- --navy:#0c342e;--stroke:#e7d5cd;--teal:#145346;
- --cream:#f1e7da;--foam:#e0eee6;--leaf:#d6ebe2;--orange:#ffcd86;
- --lip:#ffe1b5;--rust:#912e3c;--tint:#721a313f;
+body:has(.rajab) {
+  --primary: #006d57;
+  --ink: #063f3a;
+  --primary-hover: #00584c;
+  --action: #006e67;
+  --wash: #d8f9ee;
+  --paper: #f8fffc;
+  --veil: #e3fcf6;
+  --gilt: #884505;
+  --hue: -38deg;
 }
-body:has(.top) header{background:var(--night);color:var(--white)}
-body:has(.top) .top{border-bottom:1px solid #ffffff29}
-body:has(.top) .top img{content:url("/brand-night.png")}
-body:has(.top) nav a:hover{color:var(--glacier)}
-body:has(.top) .hi,.motion{border:1px solid #ffffff50;border-radius:8px;background:transparent;color:var(--white);height:40px}
-.motion{display:grid;place-items:center;width:40px}
-.season,.utilities:has(.season){display:contents}
-body:has(.top) .utilities{display:flex}
-body:has(.top) .hi:hover,.motion:hover{background:#ffffff1c}
-body:has(.top) :is(header,footer,.workbench,.mast) :focus-visible{outline-color:var(--orange)}
-body:has(.top) :is(form,.workbench) :is(input,button):focus-visible{outline-color:var(--teal)}
-body:has(.top) .mast,body:has(.top) footer{
- position:relative;isolation:isolate;background:var(--night);color:var(--white);border:0
+body:has(.christmas) {
+  --primary: #bf1741;
+  --ink: #123c42;
+  --primary-hover: #9f1137;
+  --wash: #ffe7ea;
+  --paper: #fffaf8;
+  --gilt: #b61337;
+  --veil: #e8f6ff;
+  --hue: 12deg;
 }
-body:has(.top) footer::before{
- content:"";position:absolute;inset:0;z-index:-2;
- background:url("/lucknow-night.webp") center bottom / cover no-repeat;
+body:not(:has(#sky)) .motion {
+  display: none;
 }
-body:has(.top) footer::after{
- content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(#041c38aa,transparent 65%);
+#sky {
+  position: relative;
+  isolation: isolate;
 }
-body:has(.top) .lead form{box-shadow:0 5px 18px #02142145;color:var(--navy);border-color:var(--white)}
-body:has(.top) .categories button:not([aria-pressed=true]){background:transparent;border-color:transparent}
-body:has(.top) .categories button:not([aria-pressed=true]):hover{background:var(--ice);border-color:var(--stroke)}
-body:has(.top) .categories button{border-radius:8px}
-body:has(.top) .symbol{background:var(--ice)}
-body:has(.top) .results li:hover{background:var(--white)}
-body:has(.top) .contact .call{background:var(--teal);border-color:var(--teal)}
-body:has(.top) .guides{border-top-color:var(--teal)}
-body:has(.top) .workbench{background:linear-gradient(170deg,var(--sky),var(--night) 76%);color:var(--white)}
-body:has(.top) .workbench :is(p,small){color:var(--leaf)}
-body:has(.top) .workbench .request [lang],body:has(.top) .workbench output{color:var(--white)}
-body:has(.top) .workbench input{color:var(--ink);background:var(--frost);border-color:transparent}
-body:has(.top) .workbench input::placeholder{color:var(--quiet)}
-body:has(.top) .workbench section{border-color:#ffffff35}
-body:has(.top) .workbench button:not([aria-pressed]){color:var(--orange)}
-body:has(.top) .switch button{background:transparent;border-color:#ffffff5c;color:var(--white)}
-body:has(.top) .switch button[aria-pressed=true]{color:var(--navy);background:var(--orange);border-color:var(--orange)}
-/* The skyline stays in place. Only its lighting follows the festival. */
-body:has(.rajab) footer{--hue:-50deg}
-body:has(.christmas) footer{--hue:132deg}
-body:has(:is(.rajab,.christmas)) :is(.lead button,.browse,.more){
- background:linear-gradient(155deg,var(--gold-light),var(--gilt) 65%,var(--orange));
- color:var(--night);box-shadow:inset 0 0 0 1px #98672755,0 2px 4px #1c0d0820;
+#sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-body:has(:is(.rajab,.christmas)) :is(.lead button,.browse,.more):hover{background:var(--gold-light)}
-body:has(.christmas) :is(.lead button,.more,.browse,.contact a,.categories button){border-radius:24px}
-body:has(.rajab) :is(.lead button,.more,.browse,.contact a,.categories button){border-radius:14px 4px}
-body:has(:is(.rajab,.christmas)) .contact .call:hover{background:var(--night);border-color:var(--night)}
-body:has(.top) footer::before{background-size:max(100%,1080px) auto;filter:hue-rotate(var(--hue))}
-body:has(.top) footer::after{background:linear-gradient(var(--night) 28%,transparent 88%),var(--tint)}
-body:has(.top) footer .wrap{padding-bottom:max(165px,14vw)}
-/* A single scene above the shared shop search. */
-.lucknow{
- text-align:center;color:#fff8ea;text-shadow:0 2px 10px #031731;
- background:#041c38 url("/lucknow-night.webp") center bottom/cover no-repeat;
- padding:clamp(32px,3vw,76px) 12px max(155px,14vw);
+.lucknow {
+  background: #bcf0ff;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: clamp(28px, 2.8vw, 60px) 10px max(154px, 16vw);
 }
-.lucknow p{margin:0;letter-spacing:normal;text-wrap:balance}
-.lucknow [lang=hi]{font:500 clamp(23px,2.6vw,48px)/1.5 "Nirmala UI","Kohinoor Devanagari",serif}
-.lucknow [lang=ur]{font:400 clamp(33px,4vw,80px)/1.65 Amiri,"Urdu Typesetting",serif;color:#ffda98}
-.lucknow [lang=en]{font:italic 500 clamp(22px,2.3vw,44px)/1.4 Playfair,Georgia,serif}
-#celebration:not(:empty)+.lucknow{display:none}
-body:has(.top) footer strong{color:var(--glacier)}
-body:has(.top) article h1{color:var(--navy)}
-body:has(.top) article .by{color:var(--teal)}
-.season canvas,.snow-lite{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mask-image:linear-gradient(90deg,#000,#0006 22%,#0005 45%,#000b 67%,#000)}
-.snow-lite{overflow:hidden}
-.snow-lite::before,.snow-lite::after{content:"";position:absolute;inset:-210px -48px 0;background:radial-gradient(circle at 28px 50px,#ffffffe0 1px,transparent 2px),radial-gradient(circle at 117px 112px,#ffffffb0 1.2px,transparent 2.6px),radial-gradient(circle at 65px 170px,#ffffff90 1px,transparent 3px);background-size:183px 210px;animation:flurry 8s linear infinite}
-.snow-lite:after{background-size:271px 210px;animation-duration:13s;animation-delay:-6s;opacity:.65}
-@keyframes flurry{from{transform:translateX(-16px)}to{transform:translate(0,210px)}}
-@media(max-width:820px){
+.lucknow picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: -1;
 }
-@media(max-width:580px){
- body:has(.top) .categories button:not([aria-pressed=true]){border-color:var(--stroke)}
+.lucknow p {
+  font: normal clamp(38px, 5.5vw, 108px)/1.12 var(--serif);
+  letter-spacing: -0.052em;
 }
-@media(max-width:380px){.utilities{gap:6px}}
-@media(prefers-reduced-motion:reduce){.snow-lite::before,.snow-lite::after{animation:none}}
-@font-face{font-family:Amiri;src:url(/amiri.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Playfair;src:url(/playfairdisplay.ttf) format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
-body:has(.rajab){--scene:url("/rajab.webp");--gilt:#ffdc8c;--veil:#03291f;--sky:#104637;--night:#03271f;--gold-light:#fff4ce}
-body:has(.christmas){--scene:url("/christmas.webp");--gilt:#ffe2a1;--veil:#430f1c;--sky:#672334;--night:#330f1c;--gold-light:#fff8e7}
-body:has(.rajab) .snow-lite{filter:sepia(1) saturate(5)}
-body:has(.rajab) .snow-lite::before,body:has(.rajab) .snow-lite::after{animation-direction:reverse}
-.celebration{
- display:grid;place-items:center;isolation:isolate;position:relative;
- min-height:clamp(400px,33.333vw,690px);padding:32px 0;
- background:var(--night) var(--scene) center / 100% 100% no-repeat;
- text-align:center;color:var(--gold-light)
+.lucknow i {
+  font:
+    italic 600 1em/1.25 Playfair,
+    Georgia,
+    serif;
+  color: var(--primary);
 }
-.celebration:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 16%,color-mix(in srgb,var(--veil) 70%,transparent) 38% 62%,transparent 84%),linear-gradient(var(--night),transparent 14%,transparent 87%,var(--night))}
-.blessing{width:62%;max-width:960px;text-shadow:0 2px 10px var(--night);padding:10px 0}
-.occasion{display:flex;align-items:center;justify-content:center;color:var(--gilt);gap:16px;font-size:clamp(15px,1.4vw,22px);font-weight:600}
-.occasion:before,.occasion:after{content:"";width:clamp(30px,6vw,90px);height:1px;background:currentColor;opacity:.6}
-.arabic{font:400 clamp(25px,2.6vw,48px)/1.55 Amiri,serif;margin:12px 0 16px}
-.arabic strong{font:inherit;display:block;letter-spacing:normal;color:var(--gilt);font-size:clamp(48px,5.25vw,100px);line-height:1.5}
-.arabic span:last-child{font-size:.77em;display:block}
-.blessing p{font:400 clamp(16px,1.45vw,24px)/1.55 var(--type);text-wrap:balance}
-.arabic+p{font-size:clamp(19px,1.9vw,32px);font-weight:600;color:var(--gilt);margin-bottom:4px}
-.calligraphy{font:italic 600 clamp(48px,6.4vw,124px)/1.18 Playfair,Georgia,serif;color:var(--gold-light);margin:24px 0 32px;letter-spacing:-.045em}
-body:has(.top) .lead p{display:none}
-body:has(.top) .lead{display:block;min-height:0}
-body:has(.top) .lead>div{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:24px 0 32px}
-body:has(.top) .lead h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;line-height:1.15;max-width:100%;font-weight:600}
-body:has(.top) .lead form{flex:1}
-body:has(.top) .lead br{display:none}
-@media(max-width:900px){
- .celebration{min-height:360px;background-size:116% 100%;padding:20px 0}
- .blessing{width:70%}
- body:has(.top) .lead>div{gap:16px}
- body:has(.top) .lead h1{max-width:38%}
+.lucknow > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 8px;
 }
-@media(max-width:650px){
- .celebration{min-height:400px;background-position:center bottom;background-size:100% clamp(150px,39vw,225px);padding:18px 0 clamp(140px,36vw,205px);align-items:start}
- .celebration:before{background:linear-gradient(var(--night) calc(100% - clamp(150px,39vw,225px)),transparent calc(100% - clamp(110px,30vw,175px)),transparent 95%,var(--night))}
- .blessing{width:94%}
- .arabic{font-size:clamp(20px,5.8vw,28px);margin:12px 0}
- .arabic strong{font-size:clamp(32px,9.5vw,49px)}
- .blessing p{font-size:15px}.arabic+p{font-size:17px}
- .calligraphy{font-size:clamp(38px,12vw,68px);margin:12px 0 20px}
- body:has(.top) .lead>div{display:block;padding:12px 0 24px}
- body:has(.top) .lead h1{max-width:none;font-size:19px;text-align:center;margin-bottom:14px}
- body:has(.top) .lead form{width:100%}
+.lucknow [lang="hi"] {
+  font-size: clamp(18px, 1.55vw, 30px);
+}
+.lucknow [lang="ur"] {
+  font:
+    400 clamp(27px, 2.25vw, 46px)/1.65 Amiri,
+    serif;
+}
+#celebration:not(:empty) + .lucknow {
+  display: none;
+}
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+footer .wrap {
+  padding-bottom: max(175px, 16vw);
+}
+footer:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("/lucknow.webp") center bottom/max(1080px, 100%) auto
+    no-repeat;
+  filter: hue-rotate(var(--hue, 0deg));
+}
+footer:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    var(--wash),
+    color-mix(in srgb, var(--wash) 94%, transparent)
+      calc(100% - max(175px, 16vw)),
+    transparent calc(100% - max(120px, 12vw))
+  );
+}
+.celebration {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(370px, 33.33vw, 750px);
+  padding: 22px 0;
+  text-align: center;
+  background: var(--veil);
+}
+.celebration:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/festivals.webp) center top/100% 200.6% no-repeat;
+}
+body:has(.christmas) .celebration:before {
+  background-position: center bottom;
+}
+.blessing {
+  width: 59%;
+  max-width: 1050px;
+}
+.occasion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gilt);
+  gap: 16px;
+  font-size: clamp(15px, 1.4vw, 22px);
+  font-weight: 600;
+}
+.occasion:before,
+.occasion:after {
+  content: "";
+  width: clamp(30px, 6vw, 90px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.arabic {
+  font:
+    400 clamp(25px, 2.6vw, 48px)/1.55 Amiri,
+    serif;
+  margin: 12px 0 16px;
+}
+.arabic strong {
+  font: inherit;
+  display: block;
+  letter-spacing: normal;
+  color: var(--gilt);
+  font-size: clamp(48px, 5.25vw, 100px);
+  line-height: 1.5;
+}
+.arabic span:last-child {
+  font-size: 0.77em;
+  display: block;
+}
+.blessing p {
+  font: 400 clamp(16px, 1.45vw, 24px)/1.55 var(--type);
+  text-wrap: balance;
+}
+.arabic + p {
+  font-size: clamp(19px, 1.9vw, 32px);
+  font-weight: 600;
+  color: var(--gilt);
+  margin-bottom: 4px;
+}
+.calligraphy {
+  font:
+    italic 600 clamp(48px, 6.4vw, 124px)/1.18 Playfair,
+    Georgia,
+    serif;
+  color: var(--gilt);
+  margin: 24px 0 32px;
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 720px) {
+  footer:before {
+    background-image: url("/lucknow-small.webp");
+  }
+  .lucknow {
+    padding: 20px 6px 163px;
+  }
+  .lucknow > div {
+    display: block;
+    margin-top: 12px;
+  }
+  .lucknow i,
+  .lucknow span {
+    display: block;
+  }
+  .lucknow p {
+    font-size: clamp(34px, 9.8vw, 46px);
+  }
+  .lucknow [lang="ur"] {
+    font-size: 25px;
+  }
+  .celebration {
+    min-height: 380px;
+    padding: 20px 0 clamp(120px, 30vw, 200px);
+  }
+  .celebration:before {
+    inset: auto 0 0;
+    height: clamp(122px, 32vw, 210px);
+    mask-image: linear-gradient(transparent, #000 25%);
+  }
+  .blessing {
+    width: 95%;
+  }
+  .arabic {
+    font-size: 21px;
+    margin: 10px 0;
+  }
+  .arabic strong {
+    font-size: clamp(31px, 9vw, 44px);
+  }
+  .calligraphy {
+    font-size: clamp(37px, 11vw, 58px);
+  }
 }
