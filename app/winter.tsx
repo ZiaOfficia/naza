@@ -1,8 +1,10 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useState, useLayoutEffect, useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { createPortal } from "react-dom"
 import { Pause, Play } from "lucide-react"
+import NavPals from "./nav-pals"
+import Workshop from "./workshop"
 import { seasonAt } from "./season"
 
 function Celebration({ occasion }: { occasion: "rajab" | "christmas" }) {
@@ -48,7 +50,7 @@ export default function Winter() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const path = usePathname()
   const [sky, setSky] = useState<HTMLElement | null>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     setSky(document.getElementById("sky"))
   }, [path])
   useEffect(() => {
@@ -68,7 +70,9 @@ export default function Winter() {
     const timer = setInterval(update, 15000)
     const motion = matchMedia("(prefers-reduced-motion: reduce)")
     function preference() {
-      let saved = matchMedia("(pointer: coarse)").matches
+      let saved =
+        seasonAt(Date.now()) !== "christmas" &&
+        matchMedia("(pointer: coarse)").matches
       try {
         const value = localStorage.getItem("naza-pause")
         if (value !== null) saved = value === "yes"
@@ -99,7 +103,8 @@ export default function Winter() {
       document.removeEventListener("visibilitychange", check)
     }
   }, [sky])
-  const running = sky && !paused && visible && !fallback
+  const running =
+    season !== "christmas" && sky && !paused && visible && !fallback
   useEffect(() => {
     const element = canvas.current
     if (!element || !running) return
@@ -125,18 +130,31 @@ export default function Winter() {
     }
   }, [running, season, sky])
   const target = sky?.querySelector("#celebration")
-  const label = (paused ? "Start " : "Pause ") + "skyline animation"
+  const festive = season === "christmas"
+  const label =
+    (paused ? "Start " : "Pause ") +
+    (festive ? "Christmas animations" : "skyline animation")
   return (
     <div className={"season " + season}>
+      {festive && <NavPals paused={paused} />}
       {sky && running && createPortal(<canvas ref={canvas} aria-hidden />, sky)}
       {target &&
         (season === "rajab" || season === "christmas") &&
-        createPortal(<Celebration occasion={season} />, target)}
+        createPortal(
+          season === "christmas" ? (
+            <Workshop paused={paused} />
+          ) : (
+            <Celebration occasion={season} />
+          ),
+          target,
+        )}
       <button
         type="button"
         className="motion"
-        disabled={!sky || fallback}
-        style={{ visibility: !sky || fallback ? "hidden" : "visible" }}
+        disabled={!festive && (!sky || fallback)}
+        style={{
+          visibility: !festive && (!sky || fallback) ? "hidden" : "visible",
+        }}
         aria-label={label}
         title={label}
         onClick={() => {

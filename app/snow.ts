@@ -98,7 +98,7 @@ export function snowfall(
       piece.position.y = y
       pivot.add(piece)
     }
-    scene.add(pivot)
+    if (season !== "christmas") scene.add(pivot)
     return { pivot, side }
   })
   const target = new THREE.Vector2()

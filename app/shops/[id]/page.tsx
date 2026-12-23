@@ -69,7 +69,7 @@ export default async function Profile(p: Props) {
               {guides.find((g) => g[0] === s.guide)?.[1]}
             </a>
             <p>
-              <a href="/#compare">Compare written quotes</a>
+              <a href="/#prices">Check PC prices</a>
             </p>
           </aside>
           {others.length > 0 && (

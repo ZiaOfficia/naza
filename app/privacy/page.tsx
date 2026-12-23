@@ -2,7 +2,7 @@ import { pageMeta, Trail } from "../seo"
 export const metadata = pageMeta(
   "/privacy",
   "Privacy policy",
-  "How Naza Market handles email, listing drafts, calculators, advertising and cookies.",
+  "How Naza Market handles email, listing drafts, advertising and cookies.",
 )
 export default function PrivacyPage() {
   return (
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           If you email us, we receive the information you include and your
           contact details so we can respond. Contact us at{" "}
           <a href="mailto:info@nazamarket.in">info@nazamarket.in</a>. The
-          calculators and listing draft work in your browser. Opening a draft
+          listing draft works in your browser. Opening a draft
           passes the entered details to your email application. Review them
           before you send. Submit only public business details you have
           permission to share.

@@ -53,32 +53,6 @@ export default function Directory({ full = false }: { full?: boolean }) {
   const filtered = !!(search || area || direct || group !== "All shops")
   return (
     <section id="shops">
-      {!full && (
-        <div id="sky">
-          <div id="celebration" />
-          <div className="lucknow">
-            <picture>
-              <source media="(max-width:720px)" srcSet="/lucknow-small.webp" />
-              <img
-                src="/lucknow.webp"
-                width="2172"
-                height="724"
-                alt=""
-                fetchPriority="high"
-              />
-            </picture>
-            <p>
-              Smile, you’re in <i>Lucknow.</i>
-            </p>
-            <div>
-              <span lang="hi">मुस्कुराइए, आप लखनऊ में हैं।</span>
-              <span lang="ur" dir="rtl">
-                مسکرائیے، آپ لکھنؤ میں ہیں۔
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
       <div className="mast">
         <div className="wrap lead">
           <div>

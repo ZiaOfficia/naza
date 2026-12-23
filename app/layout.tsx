@@ -1,9 +1,12 @@
+import HomeLogo from "./home-logo"
+import ProductContact from "./product-contact"
 import Winter from "./winter"
 import "./globals.css"
 import "./market.css"
 import "./winter.css"
 import "./reader.css"
 import "./desk.css"
+import "./navbar.css"
 import { Languages, MapPin } from "lucide-react"
 export const metadata = {
   metadataBase: new URL("https://www.nazamarket.in"),
@@ -26,15 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <header>
           <div className="wrap top">
-            <a href="/">
-              <img
-                src="/brand.webp"
-                alt="Naza Market home"
-                width="1000"
-                height="390"
-                fetchPriority="high"
-              />
-            </a>
+            <HomeLogo />
             <nav aria-label="Primary">
               <a href="/shops">
                 <span>Shop </span>Directory
@@ -43,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <span>Buying </span>Guides
               </a>
               <a href="/#assembly">Build PC</a>
-              <a href="/#tools">Tools</a>
+              <a href="/#prices">Prices</a>
               <a href="/visit">
                 <span>Plan a </span>Visit
               </a>
@@ -70,6 +65,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href="/visit">
                 <MapPin size={17} aria-hidden /> Lalbagh, Lucknow
               </a>
+              <ProductContact />
             </div>
             <div>
               <h2>Directory</h2>
@@ -84,6 +80,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms & disclaimer</a>
             </div>
+            <div className="built-by">Website built by <a href="https://hibrands.in/" target="_blank" rel="noopener noreferrer">Hibrands.in</a></div>
           </div>
         </footer>
       </body>

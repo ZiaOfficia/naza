@@ -8,7 +8,7 @@ export function seasonAt(now: number) {
   const month = local.getUTCMonth() + 1
   const day = local.getUTCDate()
   if (now >= rajab.start && now < rajab.end) return "rajab"
-  if (month === 12 && (day === 24 || day === 25)) return "christmas"
+  if (month === 12 && day >= 24 && day <= 30) return "christmas"
   return month === 12 || month === 1 ? "winter" : "regular"
 }
 

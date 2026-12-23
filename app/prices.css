@@ -1,0 +1,136 @@
+.rates {
+  padding: clamp(36px, 6vw, 84px) 0;
+  scroll-margin-top: 90px;
+  color: #112653;
+}
+.rate-head,
+.rate-rail,
+.rate-rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rate-head h2 {
+  margin: 0 auto 0 0;
+  font-size: clamp(25px, 4vw, 48px);
+  letter-spacing: -0.04em;
+}
+.rate-head button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #2249e8;
+  color: white;
+  cursor: pointer;
+}
+.rate-head button:disabled {
+  background: #dce6fc;
+  color: #52648a;
+  cursor: default;
+}
+.rates p {
+  max-width: 76ch;
+  line-height: 1.55;
+  margin: 14px 0;
+  color: #394f71;
+}
+.rate-rail {
+  align-items: stretch;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 0 18px;
+  scrollbar-color: #5475ed #e4ecff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rate-rail {
+    scroll-behavior: smooth;
+  }
+}
+.rate-rail article {
+  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 0;
+  background: white;
+  border: 1px solid #d5e0f8;
+  border-radius: 24px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.rate-art {
+  position: relative;
+  margin: -11px -11px 16px;
+  height: 165px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.rate-art img {
+  object-fit: cover;
+}
+.rate-art span {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  border-radius: 20px;
+  background: #a4f9dc;
+  padding: 6px 13px;
+  font-weight: 700;
+  font-size: 14px;
+}
+article:nth-child(even) .rate-art span {
+  background: #ffe578;
+}
+.rate-rail h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  min-height: 2.4em;
+}
+.rate-rail strong {
+  font-size: 28px;
+  color: #2048d8;
+}
+.rate-rail small {
+  font-size: 13px;
+  color: #465875;
+}
+.rate-rail a {
+  margin-top: auto;
+  justify-content: space-between;
+  background: #edf3ff;
+  padding: 12px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+.rates a {
+  color: #153ebf;
+  font-weight: 700;
+}
+.rates a:hover {
+  text-decoration: underline;
+}
+.rates details {
+  margin-top: 15px;
+}
+.rates summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 940px) {
+  .rate-rail article {
+    flex-basis: 46%;
+  }
+}
+@media (max-width: 650px) {
+  .rate-rail article {
+    flex-basis: 90%;
+  }
+  .rate-head {
+    gap: 5px;
+  }
+}

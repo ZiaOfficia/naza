@@ -1,3 +1,4 @@
+import ProductContact from "../product-contact"
 import { pageMeta, Schema, Trail } from "../seo"
 import { notes } from "../fieldnotes"
 import { shops } from "../shops"
@@ -139,7 +140,7 @@ export default async function Page(props: Props) {
             </>
           )}
         </div>
-        {slug === "contact" && <Submission />}
+        {slug === "contact" && <><ProductContact /><Submission /></>}
         {["used-laptop", "refurbished"].includes(slug) && (
           <p>
             <a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options">
@@ -193,7 +194,7 @@ export default async function Page(props: Props) {
         {index >= 0 && (
           <aside>
             <a href="/shops">Browse shops</a> /{" "}
-            <a href="/#tools">Use calculators</a>
+            <a href="/#prices">Check PC prices</a>
             <p>
               Read next: <a href={"/" + related[0]}>{related[1]}</a>
             </p>
@@ -203,7 +204,7 @@ export default async function Page(props: Props) {
           {slug === "contact" ? (
             <a href="mailto:info@nazamarket.in">info@nazamarket.in</a>
           ) : (
-            <a href="/#compare">Compare shop quotes</a>
+            <a href="/shops">Browse shops</a>
           )}
         </p>
       </article>

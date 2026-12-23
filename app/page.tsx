@@ -2,9 +2,9 @@ import Assembly from "./assembly"
 import GuideFriends from "./guide-friends"
 import "./friends.css"
 import Directory from "./directory"
-import { Tools, Request } from "./tools"
+import Prices from "./prices"
 import { guides } from "./content"
-import Compare from "./compare"
+
 import { ChevronRight } from "lucide-react"
 import { pageMeta, Schema } from "./seo"
 export const metadata = pageMeta(
@@ -23,6 +23,32 @@ export default function Home() {
           url: "https://www.nazamarket.in/",
         }}
       />
+      <div id="sky">
+        <div id="celebration" />
+        <div className="lucknow">
+          <picture>
+            <source media="(max-width:720px)" srcSet="/lucknow-small.webp" />
+            <img
+              src="/lucknow.webp"
+              width="2172"
+              height="724"
+              alt=""
+              fetchPriority="high"
+            />
+          </picture>
+          <p>
+            Smile, you’re in <i>Lucknow.</i>
+          </p>
+          <div>
+            <span lang="hi">मुस्कुराइए, आप लखनऊ में हैं।</span>
+            <span lang="ur" dir="rtl">
+              مسکرائیے، آپ لکھنؤ میں ہیں۔
+            </span>
+          </div>
+        </div>
+      </div>
+      <Assembly />
+      <Prices />
       <Directory />
       <section className="wrap guides" id="guides">
         <h2>Buying guides</h2>
@@ -92,7 +118,7 @@ export default function Home() {
               Ask both sellers for the full model code, memory, storage,
               warranty and total including GST. A different screen or processor
               can change the price even when the series name matches.{" "}
-              <a href="/#compare">Compare two quotes</a>.
+              <a href="/online-or-local">Compare online and local offers</a>.
             </p>
           </details>
           <details>
@@ -105,14 +131,6 @@ export default function Home() {
           </details>
         </div>
       </section>
-      <Assembly />
-      <div className="workbench">
-        <div className="wrap">
-          <Tools />
-          <Compare />
-          <Request />
-        </div>
-      </div>
     </main>
   )
 }

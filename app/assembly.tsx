@@ -203,8 +203,8 @@ export default function Assembly() {
               <p>{steps[index][1]}</p>
             </div>
             <div className="pc-links">
-              <a href="#tools">
-                PC budget calculator <ArrowDown size={17} aria-hidden />
+              <a href="#prices">
+                PC part prices <ArrowDown size={17} aria-hidden />
               </a>
               <a href="/pc-build">Compare builds</a>
             </div>
