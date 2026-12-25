@@ -1,9 +1,7 @@
 import HomeLogo from "./home-logo"
 import ProductContact from "./product-contact"
-import Winter from "./winter"
 import "./globals.css"
 import "./market.css"
-import "./winter.css"
 import "./reader.css"
 import "./desk.css"
 import "./navbar.css"
@@ -44,7 +42,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </a>
             </nav>
             <div className="utilities">
-              <Winter />
               <a className="hi" href="/hindi" lang="hi">
                 <Languages size={19} aria-hidden /> हिन्दी
               </a>

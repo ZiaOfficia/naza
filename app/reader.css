@@ -160,3 +160,65 @@
     padding-block: 9px;
   }
 }
+
+.reader .shop-options {border:0;padding:0;min-width:0;margin:1rem 0}
+.reader .shop-options legend {margin-bottom:6px}
+.reader .shop-options label {
+  --accent:#2255bd; display:grid;grid-template-columns:22px 1fr;gap:6px 10px;
+  cursor:pointer; padding:16px; margin:12px 0; background:#e8f3ff;
+  color:#152f52; border:2px solid transparent; border-radius:16px;
+}
+.reader .shop-options label:nth-of-type(2){--accent:#00745f;background:#e2faf2}
+.reader .shop-options label:nth-of-type(3){--accent:#b04112;background:#fff0dc}
+.reader .shop-options label:last-child{background:transparent;padding:8px 16px}
+.reader .shop-options label:has(:checked){border-color:var(--accent)}
+.reader .shop-options input[type=radio]{appearance:auto;width:18px;height:18px;min-height:0;margin:2px 0;accent-color:var(--accent)}
+.reader .shop-options strong {color:var(--accent);font-size:1.08rem}
+.reader .shop-options span {grid-column:2;font-size:1rem;line-height:1.5}
+
+/* Wide comparison panel on the contact page only */
+.reader article:has(#add-shop) {
+  width: min(1220px, 95%);
+  max-width: none;
+  margin-inline: auto;
+}
+.reader article:has(#add-shop) > p {max-width: 76ch}
+.reader article #add-shop {
+  width: 100%; max-width: none; padding: clamp(12px, 2vw, 30px);
+  border: 1px solid #d9e5ee; border-radius: 22px; background: #f7fafc;
+}
+.reader .shop-options .plan-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(10px, 1.5vw, 22px); padding: 8px 0 14px;
+}
+.reader .plan-row label {
+  margin: 0; align-content: start; align-items: center;
+  padding: clamp(14px, 1.7vw, 24px); gap: 12px 8px;
+  box-shadow: 0 3px 10px #1936500a;
+}
+.reader .plan-row label:nth-child(3) {background:#fff0dc;padding:clamp(14px,1.7vw,24px)}
+.reader .plan-row label:has(:checked) {box-shadow:inset 0 0 0 1px var(--accent)}
+.reader .plan-row label:focus-within {outline: 2px solid var(--accent);outline-offset:2px}
+.reader .plan-row strong {font-size:clamp(18px,1.6vw,23px);line-height:1.25}
+.reader .plan-row span {grid-column:1/-1;font-weight:400;font-size:clamp(16px,1.25vw,18px)}
+.reader .shop-options .edit-shop {margin:0;width:fit-content;max-width:100%}
+.reader #add-shop form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.reader #add-shop form > :is(p,button,label:has(textarea)) {grid-column:1/-1;margin:0;justify-self:start}
+.reader #add-shop form label:has(textarea){width:100%}
+@media(max-width:680px){
+  .reader .shop-options .plan-row {
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;
+  }
+  .reader .plan-row label {flex:0 0 min(84%,310px);scroll-snap-align:start}
+  .reader #add-shop form {grid-template-columns:1fr}
+}
+
+.reader .listing-mode {
+  display:flex; flex-wrap:wrap; gap:6px; padding:5px; width:fit-content;
+  border-radius:16px; background:#e9eff6; margin:20px 0;
+}
+.reader .listing-mode button {
+  padding:12px 18px; border-radius:12px; font:600 16px/1.4 var(--type);
+  color:#243c56; cursor:pointer; flex:auto;
+}
+.reader .listing-mode button[aria-pressed=true] {background:#153861;color:white}

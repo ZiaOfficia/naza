@@ -1,3 +1,4 @@
+import NewYear from "./new-year"
 import Assembly from "./assembly"
 import GuideFriends from "./guide-friends"
 import "./friends.css"
@@ -23,30 +24,7 @@ export default function Home() {
           url: "https://www.nazamarket.in/",
         }}
       />
-      <div id="sky">
-        <div id="celebration" />
-        <div className="lucknow">
-          <picture>
-            <source media="(max-width:720px)" srcSet="/lucknow-small.webp" />
-            <img
-              src="/lucknow.webp"
-              width="2172"
-              height="724"
-              alt=""
-              fetchPriority="high"
-            />
-          </picture>
-          <p>
-            Smile, you’re in <i>Lucknow.</i>
-          </p>
-          <div>
-            <span lang="hi">मुस्कुराइए, आप लखनऊ में हैं।</span>
-            <span lang="ur" dir="rtl">
-              مسکرائیے، آپ لکھنؤ میں ہیں۔
-            </span>
-          </div>
-        </div>
-      </div>
+      <NewYear />
       <Assembly />
       <Prices />
       <Directory />
