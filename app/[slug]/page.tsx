@@ -1,3 +1,4 @@
+import QuoteCheck from "../quote-check"
 import ProductContact from "../product-contact"
 import { pageMeta, Schema, Trail } from "../seo"
 import { notes } from "../fieldnotes"
@@ -62,7 +63,9 @@ export default async function Page(props: Props) {
   return (
     <main className="reader">
       <Trail path={"/" + slug} title={title} />
-      {index >= 0 && (
+      {slug === "repair-costs" && <QuoteCheck />}
+        {(slug === "repair" || slug === "upgrade") && <p><a href="/repair-costs">Compare two repair quotes including labour, inspection credits and deposits</a></p>}
+        {index >= 0 && (
         <>
           <Ads />
           <Schema data={data} />
